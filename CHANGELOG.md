@@ -8,7 +8,9 @@ All notable changes to this project will be documented in this file.
 - [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - [`auto-changelog`](https://github.com/CookPete/auto-changelog)
 
-## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.7...main) (upcoming)
+## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.8...main) (upcoming)
+
+## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.7...v3.4.8) (2 December 2026)
 
 ## [v3.4.7](https://github.com/JohT/data-restructor-js/compare/v3.4.6...v3.4.7) (2 December 2026)
 
