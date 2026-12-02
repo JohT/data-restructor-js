@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependency Updates
 
-- Update Node.js to v26.14.0 [`#556`](https://github.com/JohT/data-restructor-js/pull/556)
+- Update actions/setup-node action to v7.2.0 [`#558`](https://github.com/JohT/data-restructor-js/pull/558)
 
 ## [v3.4.6](https://github.com/JohT/data-restructor-js/compare/v3.4.5...v3.4.6) (2 April 2026)
 
