@@ -10,9 +10,9 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.8...main) (upcoming)
 
-### Dependency Updates
+### Changes
 
-- Update dependency lmdb to v3.5.12 [`#557`](https://github.com/JohT/data-restructor-js/pull/557)
+- Guard the postinstall to only run in dev and not for caller [`#559`](https://github.com/JohT/data-restructor-js/pull/559)
 
 ## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.7...v3.4.8) (2 December 2026)
 
