@@ -8,7 +8,21 @@ All notable changes to this project will be documented in this file.
 - [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - [`auto-changelog`](https://github.com/CookPete/auto-changelog)
 
-## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...main) (upcoming)
+## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.9...main) (upcoming)
+
+### Dependency Updates
+
+- Update dependency inquirer to v14.3.2 [`#560`](https://github.com/JohT/data-restructor-js/pull/560)
+
+## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
+
+### Changes
+
+- Guard the postinstall to only run in dev and not for caller [`#559`](https://github.com/JohT/data-restructor-js/pull/559)
+
+### Dependency Updates
+
+- Update dependency lmdb to v3.5.12 [`#557`](https://github.com/JohT/data-restructor-js/pull/557)
 
 ## [v3.4.8](https://github.com/JohT/data-restructor-js/compare/v3.4.7...v3.4.8) (2 December 2026)
 
