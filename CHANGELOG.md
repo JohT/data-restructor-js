@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependency Updates
 
-- Update dependency inquirer to v14.3.2 [`#560`](https://github.com/JohT/data-restructor-js/pull/560)
+- Update dependency inquirer to v15 [`#561`](https://github.com/JohT/data-restructor-js/pull/561)
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
 
