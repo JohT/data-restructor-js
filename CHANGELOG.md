@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependency Updates
 
-- Update github/codeql-action action to v4.39.6 [`#562`](https://github.com/JohT/data-restructor-js/pull/562)
+- Update dependency jasmine to v7 [`#504`](https://github.com/JohT/data-restructor-js/pull/504)
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
 
