@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Dependency Updates
 
-- Update dependency jasmine to v7.1.0 [`#565`](https://github.com/JohT/data-restructor-js/pull/565)
+- Update dependency inquirer to v16 [`#566`](https://github.com/JohT/data-restructor-js/pull/566)
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
 
