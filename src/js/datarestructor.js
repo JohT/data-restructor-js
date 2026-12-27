@@ -629,12 +629,15 @@ datarestructor.DescribedEntryCreator = (function () {
    * @typedef {Object} module:datarestructor.TransformConfig
    * @property {boolean} debugMode enables/disables detailed logging
    * @property {number} [maxRecursionDepth=8] Maximum recursion depth
+   * @property {boolean} [removeEmptyOptionalFields=false] Omit empty optional fields from the output.
    * @property {number} [removeDuplicationAboveRecursionDepth=1]  Duplications will be removed above the given recursion depth value and remain unchanged below it.
    */
 
 
 datarestructor.Transform = (function () {
   "use strict";
+
+  var optionalFields = ["category", "type", "abbreviation", "image", "index"];
 
   /**
    * Main class for the data transformation.
@@ -679,7 +682,8 @@ datarestructor.Transform = (function () {
        * @protected
        * @type {number}
        */
-      removeDuplicationAboveRecursionDepth: 1
+      removeDuplicationAboveRecursionDepth: 1,
+      removeEmptyOptionalFields: false
     };
     /**
      * Enables debug mode. Logs additional information.
@@ -720,6 +724,15 @@ datarestructor.Transform = (function () {
         throw "Invalid remove duplications above recursion depth value: " + value;
       }
       this.config.removeDuplicationAboveRecursionDepth = value;
+      return this;
+    };
+    /**
+     * Omits empty category, type, abbreviation, image and empty index arrays at every depth.
+     * @param {boolean} value true to omit empty optional fields, false (default) to keep them.
+     * @returns {module:datarestructor.Transform}
+     */
+    this.setRemoveEmptyOptionalFields = function (value) {
+      this.config.removeEmptyOptionalFields = value;
       return this;
     };
     /**
@@ -1122,6 +1135,14 @@ datarestructor.Transform = (function () {
       .fieldName(entry.fieldName)
       .value(entry.value)
       .build();
+    if (recursionContext.config.removeEmptyOptionalFields) {
+      for (var i = 0; i < optionalFields.length; i++) {
+        var name = optionalFields[i];
+        if (field[name].length === 0) {
+          delete field[name];
+        }
+      }
+    }
     if (recursionContext.recursionDepth > recursionContext.config.maxRecursionDepth) {
       return field;
     }
