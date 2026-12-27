@@ -25,6 +25,32 @@ describe("templateResolver.Resolver", function () {
     });
   });
 
+  describe("configurable field names and values", function () {
+    it("should resolve custom properties both directly and inside groups", function () {
+      var source = {
+        propertyName: "street", propertyValue: "Main Street",
+        details: [{ propertyName: "number", propertyValue: 0 }, { propertyName: "open", propertyValue: false }]
+      };
+      resolver = new template_resolver.Resolver(source, { fieldNameProperty: "propertyName", valueProperty: "propertyValue" });
+      expect(resolver.resolveTemplate("{{street}} {{details.number}} {{details.open}}")).toEqual("Main Street 0 false");
+      expect(resolver.resolveTemplate("{{details[0].propertyName}}")).toEqual("number");
+    });
+
+    it("should keep defaults for unspecified properties and other resolvers", function () {
+      var source = { key: "street", fieldName: "city", value: "London", text: "Paris" };
+      resolver = new template_resolver.Resolver(source, { fieldNameProperty: "key" });
+      expect(resolver.resolveTemplate("{{street}} {{city}}")).toEqual("London {{city}}");
+      resolver = new template_resolver.Resolver(source, { valueProperty: "text" });
+      expect(resolver.resolveTemplate("{{city}}")).toEqual("Paris");
+      expect(new template_resolver.Resolver(source).resolveTemplate("{{city}}")).toEqual("London");
+    });
+
+    it("should not overwrite a custom name property with its own value", function () {
+      resolver = new template_resolver.Resolver({ key: "key", value: "other" }, { fieldNameProperty: "key" });
+      expect(resolver.resolveTemplate("{{key}}")).toEqual("key");
+    });
+  });
+
   describe("resolves a template with variables of contained properties and ", function () {
     beforeEach(function () {
       rawEntry = { name: "responses[0].hits.hits[3]._source.tag[5]", value: "inactive" };
