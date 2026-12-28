@@ -10,9 +10,9 @@ All notable changes to this project will be documented in this file.
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.9...main) (upcoming)
 
-### Dependency Updates
+### Changes
 
-- Update dependency inquirer to v16.0.3 [`#571`](https://github.com/JohT/data-restructor-js/pull/571)
+- Skip auto-commit and token on fork builds [`#574`](https://github.com/JohT/data-restructor-js/pull/574)
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
 
