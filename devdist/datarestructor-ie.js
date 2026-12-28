@@ -1398,9 +1398,23 @@ template_resolver.Resolver = function() {
     /**
    * Resolver. Is used inside this repository. It could also be used outside.
    * @param {*} sourceDataObject The properties of this object will be used to replace the placeholders in the template.
+   * @param {object} [config] Property names used to resolve a field by name, including fields in groups.
+   * @param {string} [config.fieldNameProperty="fieldName"] Property containing the field name.
+   * @param {string} [config.valueProperty="value"] Property containing the field value.
+   * @example
+   * var resolver = new template_resolver.Resolver(
+   *   { propertyName: "street", propertyValue: "Main Street" },
+   *   { fieldNameProperty: "propertyName", valueProperty: "propertyValue" }
+   * );
+   * resolver.resolveTemplate("{{street}}"); // "Main Street"
    * @constructs Resolver
    * @alias module:template_resolver.Resolver
-   */ function Resolver(sourceDataObject) {
+   */ function Resolver(sourceDataObject, config) {
+        config = config || {};
+        this.config = {
+            fieldNameProperty: config.fieldNameProperty || "fieldName",
+            valueProperty: config.valueProperty || "value"
+        };
         /**
      * The properties of this source data object will be used to replace the placeholders in the template.
      */ this.sourceDataObject = sourceDataObject;
@@ -1415,7 +1429,8 @@ template_resolver.Resolver = function() {
      * @param {string} template
      * @returns {string} resolved template
      */ this.resolveTemplate = function(template) {
-            return this.replaceResolvableFields(template, addFieldsPerGroup(this.resolvableFieldsOfAll(this.sourceDataObject)));
+            var fields = this.resolvableFieldsOfAll(this.sourceDataObject);
+            return this.replaceResolvableFields(template, addFieldsPerGroup(fields, this.config));
         };
         /**
      * Returns a map like object, that contains all resolvable fields and their values as properties.
@@ -1458,24 +1473,22 @@ template_resolver.Resolver = function() {
         };
     }
     /**
-   * Adds the value of the "fieldName" property (including its group prefix) and its associated "value" property content.
+   * Adds a named field for each pair of configured properties, preserving the group prefix.
    * For example: detail[2].fieldName="name", detail[2].value="Smith" lead to the additional property detail.name="Smith".
-   * @param {object} object with resolvable field names and their values.
+   * @param {object} map Resolvable field names and their values.
+   * @param {object} config Property names identifying the field name and value.
    * @returns {object} object with resolvable field names and their values.
    * @protected
    * @memberof module:template_resolver.Resolver
-   */ function addFieldsPerGroup(map) {
+   */ function addFieldsPerGroup(map, config) {
         var propertyNames = Object.keys(map);
         var i, fullPropertyName, propertyInfo, propertyValue;
         for(i = 0; i < propertyNames.length; i += 1){
             fullPropertyName = propertyNames[i];
             propertyValue = map[fullPropertyName];
             propertyInfo = getPropertyNameInfos(fullPropertyName);
-            // Supports fields that are defined by a property named "fieldName" (containing the name)
-            // and a property named "value" inside the same sub object (containing its value).
-            // Ignore custom fields that are named "fieldName"(propertyValue), since this would lead to an unpredictable behavior.
-            // TODO could make "fieldName" and "value" configurable
-            if (propertyInfo.name === "fieldName" && propertyValue !== "fieldName") map[propertyInfo.groupWithoutArrayIndices + propertyValue] = map[propertyInfo.group + "value"];
+            // Do not overwrite the property that supplies the field name.
+            if (propertyInfo.name === config.fieldNameProperty && propertyValue !== config.fieldNameProperty) map[propertyInfo.groupWithoutArrayIndices + propertyValue] = map[propertyInfo.group + config.valueProperty];
         }
         return map;
     }

@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changes
 
-- Skip auto-commit and token on fork builds [`#574`](https://github.com/JohT/data-restructor-js/pull/574)
+- Allow custom field name and value properties in Resolver (#14) [`#572`](https://github.com/JohT/data-restructor-js/pull/572)
 
 ## [v3.4.9](https://github.com/JohT/data-restructor-js/compare/v3.4.8...v3.4.9) (4 December 2026)
 
