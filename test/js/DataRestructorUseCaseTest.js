@@ -10,6 +10,45 @@ describe("datarestructor.Restructor (use case)", function () {
     jsonData = testdata.UserCase.getJson();
   });
 
+  describe("removing empty optional fields", function () {
+    var description;
+
+    beforeEach(function () {
+      description = new datarestructor.PropertyStructureDescriptionBuilder()
+        .propertyPatternEqualMode()
+        .propertyPattern("price")
+        .groupName("prices")
+        .groupPattern("all");
+    });
+
+    it("keeps empty fields by default and when switched off again", function () {
+      var transform = new datarestructor.Transform([description.build()]);
+      var original = transform.processJson({price: 0});
+      expect(original[0]).toEqual(jasmine.objectContaining({category: "", type: "", abbreviation: "", image: "", index: []}));
+      transform.setRemoveEmptyOptionalFields(true).setRemoveEmptyOptionalFields(false);
+      expect(transform.processJson({price: 0})).toEqual(original);
+    });
+
+    it("removes empty metadata down to the recursion limit and keeps mandatory fields", function () {
+      var price = description.build();
+      price.getDisplayNameForPropertyName = function () { return ""; };
+      price.getFieldNameForPropertyName = function () { return ""; };
+      var transform = new datarestructor.Transform([price]).setMaxRecursionDepth(0).setRemoveEmptyOptionalFields(true);
+      expect(transform.processJson({price: ""})).toEqual([{
+        displayName: "", fieldName: "", value: "", groupNames: ["prices"],
+        prices: [{displayName: "", fieldName: "", value: "", groupNames: []}]
+      }]);
+    });
+
+    it("keeps populated metadata, zero indices and zero values", function () {
+      var price = description.category("product").type("amount").abbreviation("P").image("price.png").build();
+      var transform = new datarestructor.Transform([price]);
+      var original = transform.processJson({price: [0]});
+      expect(original[0]).toEqual(jasmine.objectContaining({index: [0], value: 0}));
+      expect(transform.setRemoveEmptyOptionalFields(true).processJson({price: [0]})).toEqual(original);
+    });
+  });
+
   //strictly speaking, this is not a unit test. It could be seen as integration test.
   //It shows an example on how to use the datarestructor.
   describe("processes JSON using descriptions based on a complete use case", function () {
