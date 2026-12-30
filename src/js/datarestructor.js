@@ -629,6 +629,7 @@ datarestructor.DescribedEntryCreator = (function () {
    * @typedef {Object} module:datarestructor.TransformConfig
    * @property {boolean} debugMode enables/disables detailed logging
    * @property {number} [maxRecursionDepth=8] Maximum recursion depth
+   * @property {boolean} [removeEmptyOptionalFields=false] Omit empty metadata from output fields.
    * @property {number} [removeDuplicationAboveRecursionDepth=1]  Duplications will be removed above the given recursion depth value and remain unchanged below it.
    */
 
@@ -660,6 +661,7 @@ datarestructor.Transform = (function () {
        * @type {boolean}
        */
       debugMode: false,
+      removeEmptyOptionalFields: false,
       /**
        * Maximum recursion depth. Defaults to 8.
        * @protected
@@ -680,6 +682,15 @@ datarestructor.Transform = (function () {
        * @type {number}
        */
       removeDuplicationAboveRecursionDepth: 1
+    };
+    /**
+     * Omit empty optional metadata after grouping, including nested fields.
+     * @param {boolean} enabled
+     * @returns {module:datarestructor.Transform}
+     */
+    this.setRemoveEmptyOptionalFields = function (enabled) {
+      this.config.removeEmptyOptionalFields = enabled === true;
+      return this;
     };
     /**
      * Enables debug mode. Logs additional information.
@@ -1122,6 +1133,13 @@ datarestructor.Transform = (function () {
       .fieldName(entry.fieldName)
       .value(entry.value)
       .build();
+    if (recursionContext.config.removeEmptyOptionalFields) {
+      if (field.category === "") { delete field.category; }
+      if (field.type === "") { delete field.type; }
+      if (field.image === "") { delete field.image; }
+      if (field.abbreviation === "") { delete field.abbreviation; }
+      if (field.index.length === 0) { delete field.index; }
+    }
     if (recursionContext.recursionDepth > recursionContext.config.maxRecursionDepth) {
       return field;
     }
